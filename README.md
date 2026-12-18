@@ -1,18 +1,9 @@
-# Cristopher Cárdenas — Portfolio
-
-Personal portfolio hosted on GitHub Pages. The interface uses HTML, CSS and JavaScript without third-party dependencies.
-
-- Four views: Inicio, Proyectos, Trayectoria and Sobre mí.
-- Explicit Blue Team and Red Team project category filters and accessible project detail dialogs.
-- Expandable experience timeline and persistent light/dark theme.
-- Responsive layout and keyboard navigation.
-
-## Local development
-
-Run `python -m http.server 8000` from the repository root and open http://localhost:8000.
-
-## Deployment
-
-Use Settings → Pages → Deploy from a branch → main → /(root).
-
-Project descriptions are generalized, without customer names, internal infrastructure information, credentials or claims of owning third-party code.
+# 0xA471 — Cristopher Cárdenas
+Personal cybersecurity and infrastructure portfolio, deployed on GitHub Pages.
+- Distinct Blue Team, infrastructure, software and Red Team specialties.
+- Searchable case studies with individually linkable detail views.
+- Keyboard-accessible search (Ctrl/Cmd+K), responsive layout, persistent light/dark mode.
+- HTML, CSS and native JavaScript; no external runtime dependencies.
+- Conceptual datacenter illustration, not a photograph of an actual workplace.
+Run `python -m http.server 8000` from the repository root for local development.
+Deploy from main / root via GitHub Pages. Cases omit customer names and confidential infrastructure details.
