@@ -1,14 +1,18 @@
-# Cristopher Cárdenas — CV web
+# Cristopher Cárdenas — Portfolio
 
-Sitio estático en español, sin dependencias externas. Abrir `index.html` directamente para revisar el CV. El botón Guardar en PDF abre la impresión del navegador.
+Personal portfolio hosted on GitHub Pages. The interface uses HTML, CSS and JavaScript without third-party dependencies.
 
-## Publicación en GitHub Pages
+- Four views: Inicio, Proyectos, Trayectoria and Sobre mí.
+- Project category filters and accessible project detail dialogs.
+- Expandable experience timeline and persistent light/dark theme.
+- Responsive layout and keyboard navigation.
 
-1. Crear un repositorio público llamado `crisgtz09.github.io` en la cuenta `crisgtz09`.
-2. Subir `index.html` y `.nojekyll` a la raíz de la rama `main`.
-3. En Settings → Pages, seleccionar Deploy from a branch, rama `main` y carpeta `/(root)`; guardar.
-4. Cuando el despliegue termine, visitar https://crisgtz09.github.io/.
+## Local development
 
-## Edición
+Run `python -m http.server 8000` from the repository root and open http://localhost:8000.
 
-Actualizar los textos, fechas y certificaciones directamente en `index.html`. La versión pública omite teléfono, correo y datos de infraestructura interna. Revisar los datos antes de publicar.
+## Deployment
+
+Use Settings → Pages → Deploy from a branch → main → /(root).
+
+Project descriptions are generalized, without customer names, internal infrastructure information, credentials or claims of owning third-party code.
