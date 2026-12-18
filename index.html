@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Portafolio de Cristopher Cárdenas: seguridad, sistemas e ingeniería de software.">
+<meta name="description" content="Portafolio de Cristopher Cárdenas: Blue Team, SOC, infraestructura, ingeniería de software y seguridad ofensiva.">
 <meta name="theme-color" content="#12161a">
 <title>Cristopher Cárdenas — Portfolio</title>
 <link rel="stylesheet" href="style.css">
@@ -27,7 +27,7 @@
       <p class="kicker"><span class="dot"></span> Culiacán, México</p>
       <h1>Seguridad.<br>Sistemas.<br><span>Ingeniería.</span></h1>
       <p class="hero-name">Soy Cristopher Cárdenas.</p>
-      <p class="hero-description">Construyo, administro y protejo sistemas. Mi experiencia combina operaciones de ciberseguridad, infraestructura empresarial y desarrollo de software.</p>
+      <p class="hero-description">Construyo, administro y protejo sistemas. Mi experiencia profesional en Blue Team y operaciones SOC se complementa con infraestructura empresarial, desarrollo y seguridad ofensiva aplicada.</p>
       <div class="buttons"><a class="primary" href="#proyectos">Explorar proyectos <span aria-hidden="true">↗</span></a><a class="secondary" href="#sobre-mi">Conocer mi perfil <span aria-hidden="true">→</span></a></div>
     </div>
     <div class="hero-visual" aria-label="Áreas que componen mi perfil profesional">
@@ -36,20 +36,21 @@
       <div class="diagram">
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="crossline crossline-v"></div><div class="crossline crossline-h"></div>
         <div class="core"><span class="core-glyph">&lt;/&gt;</span><strong>CG</strong></div>
-        <a class="node north" href="#proyectos/seguridad"><span class="node-dot"></span>SECURITY</a>
+        <a class="node north" href="#proyectos/seguridad"><span class="node-dot"></span>BLUE TEAM</a>
         <a class="node east" href="#proyectos/infraestructura"><span class="node-dot"></span>SYSTEMS</a>
         <a class="node south" href="#proyectos/software"><span class="node-dot"></span>SOFTWARE</a>
-        <a class="node west" href="#proyectos/laboratorio"><span class="node-dot"></span>RESEARCH</a>
+        <a class="node west" href="#proyectos/red-team"><span class="node-dot"></span>RED TEAM</a>
       </div>
       <div class="diagram-footer"><span>DEFENSE IN DEPTH</span><span>BUILD · BREAK · IMPROVE</span></div>
     </div>
   </div>
+  <section class="home-section blue-team"><div class="section-bar"><div><h2>Blue Team <span class="accent">/</span> SOC</h2><p>Seguridad defensiva en entornos empresariales.</p></div><a class="text-link" href="#proyectos/seguridad">Explorar Blue Team <span aria-hidden="true">↗</span></a></div><div class="blue-grid"><article class="blue-card"><span class="blue-id">Detección</span><h3>Monitoreo e investigación</h3><p>Análisis de alertas y eventos, threat hunting, correlación de registros y revisión de actividad anómala.</p><div class="tags"><span class="tag">Wazuh</span><span class="tag">SIEM</span><span class="tag">Análisis de logs</span></div></article><article class="blue-card"><span class="blue-id">Prevención</span><h3>Endpoint y correo</h3><p>Protección de estaciones y servidores, análisis de amenazas, seguridad del correo y reducción de exposición.</p><div class="tags"><span class="tag">Sophos</span><span class="tag">SentinelOne</span><span class="tag">EDR</span></div></article><article class="blue-card"><span class="blue-id">Respuesta</span><h3>Gestión de incidentes</h3><p>Investigación técnica, contención, hardening, revisión de vulnerabilidades y seguimiento de acciones correctivas.</p><div class="tags"><span class="tag">Incident response</span><span class="tag">CVE</span><span class="tag">Firewall</span></div></article></div></section>
   <section class="home-section"><div class="section-bar"><div><h2>Trabajo seleccionado</h2><p>Casos técnicos que representan mi experiencia.</p></div><a class="text-link" href="#proyectos">Todos los proyectos <span aria-hidden="true">↗</span></a></div><div class="project-grid" id="featured"></div></section>
   <section class="home-section approach"><div><p class="kicker">Mi enfoque</p><h2>Entender cómo funciona.<br>Entender cómo falla.</h2></div><p>La experiencia en desarrollo me permite comprender aplicaciones desde el código. La infraestructura me ayuda a ver las dependencias entre sistemas. La seguridad conecta ambas disciplinas para prevenir, detectar y responder a riesgos reales.</p></section>
 </section>
 <section class="page" data-page="proyectos" hidden>
-  <div class="page-heading"><p class="kicker">Trabajo y experimentación</p><h1>Proyectos<span>.</span></h1><p>Infraestructura, seguridad, automatización y entornos de laboratorio. Explora cada caso para conocer su enfoque técnico.</p></div>
-  <div class="project-controls"><div class="filters" id="filters" aria-label="Filtrar proyectos"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="seguridad" aria-pressed="false">Seguridad</button><button type="button" data-filter="infraestructura" aria-pressed="false">Infraestructura</button><button type="button" data-filter="software" aria-pressed="false">Software</button><button type="button" data-filter="laboratorio" aria-pressed="false">Laboratorio</button></div><span id="result-count" role="status" aria-live="polite"></span></div>
+  <div class="page-heading"><p class="kicker">Trabajo y experimentación</p><h1>Proyectos<span>.</span></h1><p>Blue Team, Red Team, infraestructura, automatización y entornos de laboratorio. Explora cada caso para conocer su enfoque técnico.</p></div>
+  <div class="project-controls"><div class="filters" id="filters" aria-label="Filtrar proyectos"><button type="button" data-filter="todos" aria-pressed="true">Todos</button><button type="button" data-filter="seguridad" aria-pressed="false">Blue Team</button><button type="button" data-filter="red-team" aria-pressed="false">Red Team</button><button type="button" data-filter="infraestructura" aria-pressed="false">Infraestructura</button><button type="button" data-filter="software" aria-pressed="false">Software</button><button type="button" data-filter="laboratorio" aria-pressed="false">Laboratorio</button></div><span id="result-count" role="status" aria-live="polite"></span></div>
   <div class="project-grid all-projects" id="projects"></div>
   <div class="repo-note"><div><h2>Código y experimentos</h2><p>Consulta los repositorios disponibles y mi actividad de desarrollo.</p></div><a class="secondary" href="https://github.com/crisgtz09?tab=repositories" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a></div>
 </section>
@@ -59,7 +60,7 @@
 </section>
 <section class="page" data-page="sobre-mi" hidden>
   <div class="page-heading"><p class="kicker">Perfil profesional</p><h1>Sobre mí<span>.</span></h1><p>Cristopher de Jesús Cárdenas Gutiérrez.</p></div>
-  <div class="about-grid"><div class="about-story"><h2>Un perfil entre la seguridad y la ingeniería.</h2><p>Mi carrera empezó en soporte de sistemas y redes. Después me especialicé en desarrollo Full Stack y evolucioné hacia la administración de infraestructura y las operaciones de ciberseguridad.</p><p>Actualmente oriento mi desarrollo profesional hacia seguridad ofensiva y Red Team. Mi experiencia defensiva e infraestructura me permite conectar los vectores de ataque con los controles que deben mitigarlos.</p><p>Fuera del entorno profesional, utilizo un laboratorio propio para experimentar con virtualización, redes, sistemas operativos y validación de seguridad. Me interesa construir herramientas que hagan el trabajo técnico más reproducible.</p><a class="primary" href="https://github.com/crisgtz09" target="_blank" rel="noopener">Mi perfil en GitHub <span aria-hidden="true">↗</span></a></div><div class="about-monogram" aria-hidden="true"><div class="monogram">CG<span>.</span></div><div>CRISTOPHER CÁRDENAS<br>SECURITY / SYSTEMS / SOFTWARE</div></div></div>
+  <div class="about-grid"><div class="about-story"><h2>Un perfil entre la seguridad y la ingeniería.</h2><p>Mi carrera empezó en soporte de sistemas y redes. Después me especialicé en desarrollo Full Stack y evolucioné hacia la administración de infraestructura y las operaciones de ciberseguridad.</p><p>Mi experiencia profesional se centra en Blue Team y operaciones SOC: prevención, detección, análisis y respuesta a incidentes de seguridad. Complemento esa base con infraestructura y formación práctica en Red Team, para comprender los vectores de ataque y fortalecer los controles defensivos.</p><p>Fuera del entorno profesional, utilizo un laboratorio propio para experimentar con virtualización, redes, sistemas operativos y validación de seguridad. Me interesa construir herramientas que hagan el trabajo técnico más reproducible.</p><a class="primary" href="https://github.com/crisgtz09" target="_blank" rel="noopener">Mi perfil en GitHub <span aria-hidden="true">↗</span></a></div><div class="about-monogram" aria-hidden="true"><div class="monogram">CG<span>.</span></div><div>CRISTOPHER CÁRDENAS<br>SECURITY / SYSTEMS / SOFTWARE</div></div></div>
   <section class="home-section"><div class="section-bar"><div><h2>Stack técnico</h2><p>Herramientas y tecnologías que forman parte de mi experiencia.</p></div></div><div class="stack-grid" id="stack"></div></section>
 </section>
 </main>

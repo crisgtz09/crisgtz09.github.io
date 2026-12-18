@@ -3,7 +3,7 @@
 Personal portfolio hosted on GitHub Pages. The interface uses HTML, CSS and JavaScript without third-party dependencies.
 
 - Four views: Inicio, Proyectos, Trayectoria and Sobre mí.
-- Project category filters and accessible project detail dialogs.
+- Explicit Blue Team and Red Team project category filters and accessible project detail dialogs.
 - Expandable experience timeline and persistent light/dark theme.
 - Responsive layout and keyboard navigation.
 
