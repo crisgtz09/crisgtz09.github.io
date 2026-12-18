@@ -7,3 +7,5 @@ Personal cybersecurity and infrastructure portfolio, deployed on GitHub Pages.
 - Conceptual datacenter illustration, not a photograph of an actual workplace.
 Run `python -m http.server 8000` from the repository root for local development.
 Deploy from main / root via GitHub Pages. Cases omit customer names and confidential infrastructure details.
+
+Private infrastructure and laboratory projects are not published. Intellectual property rights are reserved by their respective holders.
