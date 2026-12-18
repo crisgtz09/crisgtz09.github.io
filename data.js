@@ -18,3 +18,46 @@ const roles=[
 ];
 const stack=[["Blue Team / Security operations",["Wazuh","SIEM","Fortinet","Sophos","SentinelOne","EDR","Threat hunting","Incident response","Email Security","Hardening"]],["Infraestructura",["VMware","vSAN","Veeam","MinIO","Linux","Windows Server","VLAN","VPN","Docker"]],["Desarrollo",["Python","Java","Spring Boot","TypeScript","Angular","PHP","MySQL","REST APIs","Git"]],["Red Team aplicado y laboratorio",["OWASP Top 10","Burp Suite","Nmap","Arch Linux","i3","Qubes OS","Whonix"]]];
 
+
+const publicEvidence={
+  "soc": [
+    "a471-event-triage",
+    "Normalización de eventos Windows/Wazuh y correlación de alertas."
+  ],
+  "respaldo": [
+    "a471-infra-assurance",
+    "Verificación SHA-256 de una restauración sintética. No sustituye pruebas reales de Veeam/S3."
+  ],
+  "fullstack": [
+    "a471-case-console",
+    "API, base SQLite e interfaz web de gestión de casos. Demostración Python/JavaScript; no una implementación Spring Boot/Angular."
+  ],
+  "network": [
+    "a471-infra-assurance",
+    "Simulación de políticas de segmentación y flujos permitidos y denegados."
+  ],
+  "endpoint": [
+    "a471-security-reporting",
+    "Consolidación de alertas de endpoint y correo con deduplicación y seguimiento de estado."
+  ],
+  "ir": [
+    "a471-event-triage",
+    "Triage de señales de revisión sobre registros sintéticos."
+  ],
+  "virtual": [
+    "a471-infra-assurance",
+    "Validación de capacidad y asignación de recursos en inventarios de laboratorio."
+  ],
+  "automation": [
+    "a471-security-reporting",
+    "Procesamiento y reportes mensuales automatizados con pruebas."
+  ],
+  "lab": [
+    "a471-web-posture",
+    "Evaluación autorizada de cabeceras HTTP y revisión de configuraciones en laboratorio."
+  ],
+  "linux": [
+    "a471-linux-baseline",
+    "Comprobación de parámetros Linux de solo lectura y diseño de compartimentalización; Qubes/Whonix requieren pruebas independientes."
+  ]
+};
