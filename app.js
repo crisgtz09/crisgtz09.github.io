@@ -16,7 +16,7 @@ const getDomain=id=>domains.find(d=>d.id===id);
 const categoryName=p=>filterLabels[p.category]||p.label;
 const match=(q,s)=>s.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g,""));
 const projectText=p=>[p.title,p.label,p.summary,p.category,categoryName(p),...p.tags,...p.work,...(publicEvidence[p.id]||[])].join(" ");
-const categoryArt=(p)=>'<div class="case-art" data-color="'+categoryColors[p.category]+'" aria-hidden="true"><div class="art-grid"></div><span class="art-line"></span><span class="art-core">'+esc(p.symbol)+'</span><span class="art-line"></span></div>';
+const categoryArt=(p)=>'<div class="case-art" data-project-art="' + esc(p.id) + '" data-color="'+categoryColors[p.category]+'" aria-hidden="true"><div class="art-grid"></div><span class="art-line"></span><span class="art-core">'+esc(p.symbol)+'</span><span class="art-line"></span></div>';
 const labExamples={"soc":["Correlación de intentos de autenticación","python triage.py examples/events.jsonl --threshold 5 --window 300 --output report.json"],"respaldo":["Validación de archivos recuperados","python assurance.py examples/inventory.json --manifest examples/manifest.json --restore-dir examples/restore"],"fullstack":["Consola de casos con API y SQLite","python server.py"],"network":["Verificación de una política de segmentación","python assurance.py examples/inventory.json"],"endpoint":["Reporte mensual de alertas","python report.py examples/alerts.csv --month 2026-06"],"ir":["Triage de registros de seguridad","python triage.py examples/events.jsonl"],"virtual":["Evaluación de capacidad virtual","python assurance.py examples/inventory.json"],"automation":["Automatización de reportes SOC","python report.py examples/alerts.csv --month 2026-06"],"lab":["Auditoría de cabeceras HTTP","python posture.py --headers examples/headers.json"],"linux":["Revisión de baseline del kernel","python baseline.py --fixture examples/sysctl.json"]};
 function evidenceCard(p){const e=publicEvidence[p.id],x=labExamples[p.id];if(!e||!x)return "";return '<div class="case-evidence"><span class="case-evidence-label">Ejemplo práctico</span><strong>'+esc(x[0])+'</strong><p>'+esc(e[1])+'</p><a class="case-repo-link" href="https://github.com/crisgtz09/'+esc(e[0])+'" target="_blank" rel="noopener"><span>'+esc(e[0])+'</span><span aria-hidden="true">↗</span></a></div>'}
 function projectCard(p,featured=false){return '<article class="case-card '+(featured?"featured-card":"")+'" data-color="'+categoryColors[p.category]+'">'+categoryArt(p)+'<div class="case-body"><div class="case-meta"><span class="category-marker">'+esc(categoryName(p))+'</span><span>'+esc(p.label)+'</span></div><h3><a href="#caso/'+p.id+'">'+esc(p.title)+'</a></h3><p>'+esc(p.summary)+'</p><div class="tags">'+tags(p.tags)+'</div>'+evidenceCard(p)+'<a class="case-bottom" href="#caso/'+p.id+'"><span>Leer caso de estudio</span><span aria-hidden="true">↗</span></a></div></article>'}
@@ -30,7 +30,104 @@ byId("filters").innerHTML=filterKeys.map(k=>'<button type="button" data-filter="
 let activePage="inicio",selectedFilter="todos";
 function renderProjects(filter=selectedFilter){selectedFilter=filter;const q=byId("project-query").value.trim();const items=projects.filter(p=>(filter==="todos"||p.category===filter)&&(!q||match(q,projectText(p))));byId("projects").innerHTML=items.length?items.map(p=>projectCard(p)).join(""):'<div class="empty"><h3>No hay resultados.</h3><p>Prueba con otro término o modifica la categoría.</p><button type="button" id="clear-filters" class="secondary">Limpiar filtros</button></div>';byId("result-count").textContent=items.length+" "+(items.length===1?"caso":"casos");document.querySelectorAll("[data-filter]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.filter===filter)))}
 function renderCase(id){const p=projects.find(x=>x.id===id);if(!p){byId("case-detail").innerHTML='<div class="page-heading"><h1>Caso no encontrado<span>.</span></h1><a class="text-link" href="#proyectos">Volver a proyectos ↗</a></div>';return}const domain=getDomain(p.category);const same=projects.filter(x=>x.category===p.category&&x.id!==p.id);const related=(same.length?same:projects.filter(x=>x.id!==p.id)).slice(0,2);byId("case-detail").innerHTML='<div class="case-detail-header" data-color="'+categoryColors[p.category]+'"><a class="back-link" href="#proyectos/'+p.category+'">← Volver a '+esc(categoryName(p))+'</a><div class="case-detail-grid"><div><p class="eyebrow">'+esc(p.label)+'</p><h1>'+esc(p.title)+'<span>.</span></h1><p class="case-lead">'+esc(p.summary)+'</p><div class="tags">'+tags(p.tags)+'</div></div>'+categoryArt(p)+'</div></div><div class="case-study-layout"><article class="case-study"><section><p class="eyebrow">Contexto</p><h2>El problema técnico.</h2><p>'+esc(p.context)+'</p></section><section><p class="eyebrow">Implementación y operación</p><h2>Trabajo realizado.</h2><ul class="work-steps">'+p.work.map((x,i)=>'<li><span class="step-index">'+(i+1)+'</span><p>'+esc(x)+'</p></li>').join("")+'</ul></section><section><p class="eyebrow">Criterio profesional</p><h2>Enfoque.</h2><p>'+esc(p.focus)+'</p></section>'+(publicEvidence[p.id]?'<section><p class="eyebrow">Laboratorio reproducible</p><h2>Código y pruebas.</h2><p>'+esc(publicEvidence[p.id][1])+'</p><h3>'+esc(labExamples[p.id][0])+'</h3><p>Ejecuta este ejemplo desde el repositorio:</p><pre class="evidence-command"><code>'+esc(labExamples[p.id][1])+'</code></pre><p>Implementación independiente con datos sintéticos, no documentación ni código de producción.</p><a class="secondary" href="https://github.com/crisgtz09/'+esc(publicEvidence[p.id][0])+'" target="_blank" rel="noopener">'+esc(publicEvidence[p.id][0])+' ↗</a></section>':'')+'</article><aside class="case-aside"><h2>Ficha técnica</h2><dl><dt>Área</dt><dd>'+esc(categoryName(p))+'</dd><dt>Tipo</dt><dd>'+esc(domain?.kind||"Práctica personal")+'</dd><dt>Tecnologías</dt><dd><div class="tags">'+tags(p.tags)+'</div></dd></dl>'+(domain?'<a class="text-link" href="#especialidades/'+p.category+'">Ver especialidad ↗</a>':"")+'</aside></div><section class="block"><div class="section-heading"><div><h2>Otros casos.</h2></div></div><div class="case-grid">'+related.map(p=>projectCard(p)).join("")+'</div></section>';document.title=p.title+" | Cristopher Cárdenas"}
-function route(){const [raw,part]=location.hash.replace(/^#/,"").split("/");const page=tabs.includes(raw)?raw:"inicio";const previous=activePage;activePage=page;document.querySelectorAll("[data-page]").forEach(el=>el.hidden=el.dataset.page!==page);document.querySelectorAll("[data-nav]").forEach(el=>{const active=el.dataset.nav===(page==="caso"?"proyectos":page);active?el.setAttribute("aria-current","page"):el.removeAttribute("aria-current")});document.title=(routeNames[page]||"Caso de estudio")+" | Cristopher Cárdenas";if(page==="inicio")document.title="Cristopher Cárdenas | 0xA471";if(page==="proyectos"){if(previous!=="proyectos")byId("project-query").value="";renderProjects(filterKeys.includes(part)?part:"todos")}if(page==="caso")renderCase(part);if(previous!==page||page==="caso"){window.scrollTo(0,0);byId("content").focus({preventScroll:true})}if(page==="especialidades"&&getDomain(part))requestAnimationFrame(()=>byId("domain-"+part).scrollIntoView({behavior:"smooth",block:"start"}))}
+const motionPreference=window.matchMedia("(prefers-reduced-motion: reduce)");
+let renderedHash=null, currentTransition=null, routing=false, clickedArt=null;
+
+function readRoute(hash){const [raw,part]=hash.replace(/^#/,"").split("/");return {page:tabs.includes(raw)?raw:"inicio",part}}
+
+function renderRoute(page,part,animate=false){
+  const previous=activePage;
+  activePage=page;
+  document.querySelectorAll("[data-page]").forEach(el=>el.hidden=el.dataset.page!==page);
+  document.querySelectorAll("[data-nav]").forEach(el=>{
+    const active=el.dataset.nav===(page==="caso"?"proyectos":page);
+    active?el.setAttribute("aria-current","page"):el.removeAttribute("aria-current");
+  });
+  document.title=(routeNames[page]||"Caso de estudio")+" | Cristopher Cárdenas";
+  if(page==="inicio")document.title="Cristopher Cárdenas | 0xA471";
+  if(page==="proyectos"){
+    if(previous!=="proyectos")byId("project-query").value="";
+    renderProjects(filterKeys.includes(part)?part:"todos");
+  }
+  if(page==="caso")renderCase(part);
+  if(previous!==page||page==="caso"){
+    window.scrollTo({top:0,left:0,behavior:"instant"});
+    byId("content").focus({preventScroll:true});
+  }
+  if(page==="especialidades"&&getDomain(part)){
+    byId("domain-"+part).scrollIntoView({behavior:animate||motionPreference.matches?"instant":"smooth",block:"start"});
+  }
+}
+
+function artIsVisible(el){
+  if(!el?.isConnected||el.closest("[hidden]"))return false;
+  const {top,bottom,left,right}=el.getBoundingClientRect();
+  return bottom>0&&right>0&&top<window.innerHeight&&left<window.innerWidth;
+}
+
+function visibleArt(id,selector){
+  if(!id)return null;
+  return Array.from(document.querySelectorAll(selector)).find(el=>el.dataset.projectArt===id&&artIsVisible(el))||null;
+}
+
+document.addEventListener("click",e=>{
+  const link=e.target.closest?.('a[href^="#caso/"]');
+  if(!link||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const art=link.closest(".case-card")?.querySelector(".case-art");
+  if(art)clickedArt={hash:link.hash,art};
+},true);
+
+function route(){
+  const hash=location.hash;
+  if(routing){
+    if(hash!==renderedHash)currentTransition?.skipTransition();
+    return;
+  }
+  if(hash===renderedHash){clickedArt=null;return}
+  const {page,part}=readRoute(hash);
+  const previous=renderedHash===null?null:readRoute(renderedHash);
+  const preferred=clickedArt?.hash===hash?clickedArt.art:null;
+  clickedArt=null;
+  const apply=animate=>{renderedHash=hash;renderRoute(page,part,animate)};
+  currentTransition?.skipTransition();
+  if(!previous||(previous.page===page&&page!=="caso")||motionPreference.matches||!document.startViewTransition){
+    apply(false);
+    return;
+  }
+
+  const caseId=page==="caso"?part:previous.page==="caso"?previous.part:null;
+  const enteringCase=page==="caso";
+  const oldArt=(artIsVisible(preferred)?preferred:null)||visibleArt(caseId,enteringCase?".case-card .case-art":".case-detail-header .case-art");
+  let newArt=null;
+  if(oldArt)oldArt.dataset.sharedArt="";
+  document.documentElement.classList.add("portfolio-transition");
+  routing=true;
+
+  const transition=document.startViewTransition(()=>{
+    if(oldArt)delete oldArt.dataset.sharedArt;
+    apply(true);
+    if(oldArt){
+      newArt=visibleArt(caseId,enteringCase?".case-detail-header .case-art":".case-card .case-art");
+      if(newArt)newArt.dataset.sharedArt="";
+    }
+  });
+  currentTransition=transition;
+  const clearArt=()=>{if(newArt)delete newArt.dataset.sharedArt};
+  transition.ready.then(clearArt,clearArt);
+  transition.updateCallbackDone.then(()=>{
+    routing=false;
+    if(location.hash!==renderedHash)route();
+  },()=>{
+    routing=false;
+    if(location.hash!==renderedHash)route();
+  });
+  const finish=()=>{
+    if(currentTransition!==transition)return;
+    currentTransition=null;
+    document.documentElement.classList.remove("portfolio-transition");
+  };
+  transition.finished.then(finish,finish);
+}
 byId("filters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;location.hash=b.dataset.filter==="todos"?"#proyectos":"#proyectos/"+b.dataset.filter;renderProjects(b.dataset.filter)});
 byId("project-query").addEventListener("input",()=>renderProjects());
 byId("projects").addEventListener("click",e=>{if(e.target.closest("#clear-filters")){byId("project-query").value="";location.hash="#proyectos";renderProjects("todos")}});

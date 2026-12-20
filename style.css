@@ -9,3 +9,24 @@ html[data-theme=light]{color-scheme:light;--bg:#f6f7f0;--panel:#fff;--panel2:#e9
 .privacy-note{display:flex;gap:18px;border:1px solid var(--border);border-left:3px solid var(--accent);background:var(--panel);border-radius:8px;padding:27px 30px;margin:30px 0 45px}.privacy-note .eyebrow{color:var(--accent);margin:0 0 9px}.privacy-note h2{font-size:25px;letter-spacing:-.045em;line-height:1.2;margin:0 0 10px}.privacy-note p:not(.eyebrow){color:var(--muted);max-width:850px;margin:0;font-size:15px;line-height:1.7}@media(max-width:760px){.privacy-note{padding:20px;margin:24px 0 35px}.privacy-note h2{font-size:22px}}
 
 .case-card h3 a:hover{color:var(--domain)}.case-evidence{display:flex;flex-direction:column;gap:7px;margin:18px 0 0;padding:14px;background:var(--bg);border:1px solid var(--border);border-left:2px solid var(--domain);border-radius:5px}.case-evidence-label{font:10px/1.4 var(--mono);color:var(--domain);text-transform:uppercase;letter-spacing:.04em}.case-evidence strong{font-size:14px;line-height:1.45;color:var(--text);font-weight:650}.case-card .case-evidence p{font-size:12px;line-height:1.6;margin:0;flex:initial}.case-repo-link{display:flex;justify-content:space-between;align-items:start;gap:9px;color:var(--accent);font:11px/1.5 var(--mono);margin-top:4px;overflow-wrap:anywhere}.case-repo-link:hover,.case-bottom:hover{color:var(--domain);text-decoration:underline}.case-evidence .case-repo-link span:first-child{min-width:0}.evidence-command{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:15px;color:var(--accent);white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono);margin:12px 0 18px}.case-study .evidence-command code{font:inherit}.case-study section h3{font-size:17px;margin:14px 0 4px}
+
+.portfolio-transition .page{animation:none}
+.portfolio-transition .page:not([hidden]){view-transition-name:portfolio-page}
+[data-shared-art]{view-transition-name:portfolio-art}
+::view-transition-group(root){animation-duration:1ms}
+::view-transition-group(portfolio-page){animation-duration:220ms;animation-timing-function:ease}
+::view-transition-group(portfolio-art){animation-duration:300ms;animation-timing-function:cubic-bezier(.22,.61,.36,1);z-index:1}
+::view-transition-image-pair(portfolio-page),::view-transition-image-pair(portfolio-art){isolation:isolate}
+
+@media(prefers-reduced-motion:no-preference){
+  .case-card .art-core{transition:scale 200ms ease}
+  .case-card:focus-within .art-core,.case-card:active .art-core{scale:1.08}
+  dialog[open]::backdrop{animation:search-backdrop-in 180ms ease-out both}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .case-card:hover .art-core{scale:1.08}
+}
+@keyframes search-backdrop-in{
+  from{opacity:0;backdrop-filter:blur(0)}
+  to{opacity:1;backdrop-filter:blur(5px)}
+}
